@@ -318,6 +318,7 @@ class BinaryAnalyzer:
                     "label": s,
                     "confidence": "high",
                     "category": "system_call",
+                    "pseudocode": f"system_call({s!r})  # system call",
                 })
             # Memory allocation patterns
             elif any(keyword in lower for keyword in ["malloc", "calloc", "free", "alloc"]):
@@ -326,6 +327,7 @@ class BinaryAnalyzer:
                     "label": s,
                     "confidence": "medium",
                     "category": "memory_management",
+                    "pseudocode": f"mem_alloc({s!r})  # memory management",
                 })
             # Win32 API call patterns
             elif any(pattern in lower for pattern in [
@@ -338,6 +340,7 @@ class BinaryAnalyzer:
                     "label": s,
                     "confidence": "high",
                     "category": "win32_api",
+                    "pseudocode": f"win32_api({s!r})  # Win32 API call",
                 })
             # String literals that might be format strings or messages
             elif s.startswith('"') and s.endswith('"'):
@@ -346,6 +349,7 @@ class BinaryAnalyzer:
                     "label": s[1:-1],
                     "confidence": "low",
                     "category": "string_literal",
+                "pseudocode": f'string_literal({s!r})  # string literal',
                 })
             # String literals resembling function names (camelCase or starting uppercase)
             elif s and s[0].isupper() and any(c.islower() for c in s[1:]):
@@ -354,6 +358,7 @@ class BinaryAnalyzer:
                     "label": s,
                     "confidence": "low",
                     "category": "identifier",
+                "pseudocode": f"identifier({s!r})  # identifier",
                 })
 
         # Insights from ELF symbols
@@ -369,6 +374,7 @@ class BinaryAnalyzer:
                         "label": sym.get("name", ""),
                         "confidence": "medium",
                         "category": "entry_point",
+                        "pseudocode": f"entry_point({sym.get('name', '')!r})  # function entry",
                     })
                 if "fini" in name or "end" in name:
                     insights.append({
@@ -376,6 +382,7 @@ class BinaryAnalyzer:
                         "label": sym.get("name", ""),
                         "confidence": "medium",
                         "category": "exit_point",
+                        "pseudocode": f"exit_point({sym.get('name', '')!r})  # function exit",
                     })
                 # Data symbols
                 if sym.get("type", "").lower() in ("object", "data", "bss"):
