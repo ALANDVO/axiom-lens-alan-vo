@@ -56,15 +56,21 @@
     {
       "id": "binary-analysis-workflow",
       "title": "Binary analysis workflow with AI insights",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Upload binary file for analysis",
         "View pseudocode, strings, symbols, calls",
         "AI-assisted explanation of functions (opt-in, labeled advisory)",
         "Export analysis results"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "backend/app/services/binary_analyzer.py",
+        "backend/app/api/routes/analyses.py",
+        "backend/app/services/analysis_service.py"
+      ],
+      "tests": [
+        "backend/tests/test_binary_analyzer.py::TestBinaryAnalyzerAIInsights"
+      ]
     },
     {
       "id": "javascript-analysis-workflow",

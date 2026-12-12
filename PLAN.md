@@ -41,13 +41,17 @@ Tests: `backend/tests/test_analyses.py`
 
 ### binary-analysis-workflow — Binary analysis workflow with AI insights
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Upload binary file for analysis
 - View pseudocode, strings, symbols, calls
 - AI-assisted explanation of functions (opt-in, labeled advisory)
 - Export analysis results
+
+Implementation: `backend/app/services/binary_analyzer.py`, `backend/app/api/routes/analyses.py`, `backend/app/services/analysis_service.py`
+
+Tests: `backend/tests/test_binary_analyzer.py::TestBinaryAnalyzerAIInsights`
 
 ### javascript-analysis-workflow — JavaScript/Electron application analysis workflow
 
