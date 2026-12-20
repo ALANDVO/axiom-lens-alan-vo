@@ -401,10 +401,9 @@ class BinaryAnalyzer:
                         "category": "symbol_pattern",
                     })
 
-        # Cross-reference insights: strings that match symbol names
-        elf_info = self._analyze_elf()
+        # Cross-reference insights: strings that match symbol names (using cached ELF info from above)
         symbols_list = []
-        if ("symbols" in elf_info and "error" not in elf_info.get("summary", {})):
+        if "symbols" in elf_info and "error" not in elf_info.get("summary", {}):
             symbols_list = [s.get("name", "").lower() for s in elf_info["symbols"][:30]]
 
         for s in strings:
