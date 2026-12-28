@@ -84,9 +84,16 @@ class BinaryAnalyzer:
             
             current_string = []
             for byte in content:
-                if 32 <= byte <= 126:  # Printable ASCII
+                if byte == 0:  # Null byte terminates a string
+                    if len(current_string) >= min_length:
+                        strings.append(''.join(current_string))
+                        if len(strings) >= max_strings:
+                            break
+                    current_string = []
+                elif 32 <= byte <= 126:  # Printable ASCII
                     current_string.append(chr(byte))
                 else:
+                    # Non-printable, non-null byte also terminates a string
                     if len(current_string) >= min_length:
                         strings.append(''.join(current_string))
                         if len(strings) >= max_strings:
